@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Radar</title>
+<meta name="claude:search" content="Linkster input form for content analyses. Enter topic, campaign, period and search criteria (hashtags, keywords, visuals) and get a finished order text to paste into Claude. Mint and dark petrol in the Linkster look, form on the left, preview on the right. Also: monitoring order, content count, campaign check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Linkster look: mint #1AEE9A on dark petrol #01222D, Outfit as a stand-in for Gilroy, Inter for body text, 11px radii.
+   Layout: dark header band with logo, title area, form on the left (four numbered sections), order preview on the right. */
+:root{
+  --bg:#f4f8f7; --surface:#ffffff; --ink:#011217; --muted:#4d6670; --line:#dbe6e4;
+  --mint:#1aee9a; --petrol:#01222d; --accent-text:#07774f; --soft:#e2fbf0; --lav:#e9e2ff; --warn:#9a5b00;
+  --shadow:0 1px 2px rgba(1,34,45,.06),0 8px 24px rgba(1,34,45,.06);
+  --font-display:'Outfit','Gilroy',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#01161c; --surface:#062730; --ink:#e9f6f3; --muted:#8fb0b6; --line:#14424d;
+    --accent-text:#1aee9a; --soft:#0a3b3a; --lav:#2a2450; --warn:#e0a23a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#01161c; --surface:#062730; --ink:#e9f6f3; --muted:#8fb0b6; --line:#14424d;
+  --accent-text:#1aee9a; --soft:#0a3b3a; --lav:#2a2450; --warn:#e0a23a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font-body)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.band{background:var(--petrol);color:#fff}
+.band .in{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo svg{height:34px;width:auto;display:block}
+.logo b{font:700 25px/1 var(--font-display);color:var(--mint);letter-spacing:-.01em}
+.band .tag{font:500 13px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#bfeadb}
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(520px 260px at 82% 10%,color-mix(in srgb,var(--lav) 85%,transparent),transparent 70%),
+  radial-gradient(480px 260px at 12% 90%,color-mix(in srgb,var(--mint) 22%,transparent),transparent 70%);}
+.hero .in{max-width:1180px;margin:0 auto;padding:34px 16px 26px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 var(--font-display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:10px 0 0;color:var(--muted);max-width:58ch;font-size:16px}
+.preset{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.preset label{font-size:13px;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:6px 16px 56px}
+select,input[type=text],input[type=date],textarea{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:40px}
+select:hover,input[type=text]:hover,input[type=date]:hover{border-color:color-mix(in srgb,var(--mint) 55%,var(--line))}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:24px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{display:flex;flex-direction:column;gap:16px}
+fieldset{border:1px solid var(--line);background:var(--surface);border-radius:14px;box-shadow:var(--shadow);margin:0;padding:18px 20px 20px;min-width:0}
+legend{display:flex;align-items:center;gap:9px;padding:0 6px;font:600 17px/1 var(--font-display);letter-spacing:-.005em}
+legend i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--mint);color:var(--petrol);font:700 13px/1 var(--font-display)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;flex:1 1 200px;min-width:0;margin-top:14px}
+legend + .field{margin-top:6px}
+.row{margin-top:6px}
+.row>.field{margin-top:0}
+.lede{text-wrap:pretty}
+.field>label,.lab{font-weight:600;font-size:14px}
+.hint{font-size:12.5px;color:var(--muted)}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:flex;align-items:center;gap:7px;font-size:14px}
+.checks.col{flex-direction:column;gap:10px}
+.checks.col label{align-items:flex-start}
+.checks.col small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+input[type=checkbox],input[type=radio]{accent-color:#0fc47c;margin-top:3px;width:16px;height:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:6px 8px;min-height:44px;cursor:text}
+.tags input{border:0;background:transparent;flex:1 1 140px;min-width:120px;padding:4px 2px;min-height:28px;outline:none}
+.tags:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 30%,transparent)}
+.chip{display:inline-flex;align-items:flex-start;gap:6px;background:var(--soft);border:1px solid color-mix(in srgb,var(--mint) 45%,transparent);border-radius:8px;padding:3px 4px 3px 10px;font-size:13.5px;max-width:100%}
+.chip>span{overflow-wrap:anywhere}
+.chip button{border:0;background:transparent;cursor:pointer;color:var(--muted);padding:0 5px;line-height:1.4;border-radius:5px}
+.chip button:hover{color:var(--ink)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:7px 12px;cursor:pointer;font-size:13.5px;font-weight:500;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--mint);background:var(--soft)}
+.btn.primary{background:var(--mint);color:var(--petrol);border-color:var(--mint);font:600 14.5px/1 var(--font-display);padding:11px 18px;letter-spacing:.005em}
+.btn.primary:hover{filter:brightness(1.06)}
+.preview{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:900px){.preview{position:static}}
+.pcard{background:var(--petrol);color:#d9f5ea;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #0c3b49}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 12px 18px;border-bottom:1px solid #0c3b49;font:600 13px/1 var(--font-display);letter-spacing:.09em;text-transform:uppercase;color:#bfeadb}
+pre{margin:0;padding:16px 18px;font:400 12.8px/1.65 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:56vh;overflow:auto}
+pre .k{color:var(--mint)}
+pre .h{color:#fff;font-weight:500}
+.status{display:flex;flex-wrap:wrap;gap:6px;padding:11px 18px;border-top:1px solid #0c3b49;font-size:13px}
+.pill{border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:500}
+.pill.ok{background:rgba(26,238,154,.16);color:var(--mint)}
+.pill.miss{border:1px solid #e0a23a;color:#f0c46e}
+.flash{min-height:20px;font-size:13px;color:var(--accent-text);font-weight:500}
+.next{font-size:13.5px;color:var(--muted);margin:0}
+.save{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);align-items:center}
+.save input{flex:1 1 180px}
+</style>
+
+<div class="band"><div class="in">
+  <a class="logo" href="https://www.linkster.co" aria-label="Linkster">
+    <svg viewBox="0 0 40 42" aria-hidden="true" fill="#1aee9a" stroke="#1aee9a" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M20 1.8L33.6 15.4V20.4L20 7.2L6.4 20.4V15.4Z"/>
+      <path d="M20 12.2L33.6 25.8L20 39.4L6.4 25.8Z"/>
+    </svg>
+    <b>Linkster</b>
+  </a>
+  <span class="tag">Content Radar</span>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <h1>Content Radar</h1>
+    <p class="lede">Counts how many pieces of content in a campaign pick up a topic, by hashtag, keyword or image content. You fill in the form, Claude carries out the order.</p>
+  </div>
+  <div class="preset">
+    <label for="preset">Template</label>
+    <select id="preset" aria-label="Load template"></select>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="grid">
+    <form id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend><i>1</i>What</legend>
+        <div class="field">
+          <label for="topic">Topic of the analysis</label>
+          <input type="text" id="topic" placeholder="e.g. Advent calendar or Black Friday / Sale">
+        </div>
+        <div class="field">
+          <label for="k-hashtags">Hashtags</label>
+          <div id="b-hashtags"></div>
+          <span class="hint">Without #. Confirm with Enter or comma.</span>
+        </div>
+        <div class="field">
+          <label for="k-keywords">Keywords</label>
+          <div id="b-keywords"></div>
+          <span class="hint">Searched in captions, detected image text and link addresses. Case does not matter.</span>
+        </div>
+        <div class="field">
+          <label for="k-mentions">Accounts / mentions</label>
+          <div id="b-mentions"></div>
+          <span class="hint">Optional. Content that tags these accounts.</span>
+        </div>
+        <div class="field">
+          <label for="k-visuals">Visuals</label>
+          <div id="b-visuals"></div>
+          <span class="hint">Describe in one sentence what should be visible in the image. One entry per motif, confirm with Enter.</span>
+        </div>
+        <div class="field">
+          <label for="k-exclude">Exclude</label>
+          <div id="b-exclude"></div>
+          <span class="hint">Optional. Content with these terms never counts as a hit.</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>2</i>Where</legend>
+        <div class="row">
+          <div class="field">
+            <label for="campaign">Campaign(s)</label>
+            <input type="text" id="campaign" placeholder="ID or name, several separated by commas">
+            <span class="hint">The ID is in the campaign URL in Linkster.</span>
+          </div>
+          <div class="field">
+            <label for="market">Market / program</label>
+            <input type="text" id="market" placeholder="optional, e.g. DE">
+            <span class="hint">Helps when campaigns have the same name.</span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab">Formats</span>
+          <div class="checks" id="formats">
+            <label><input type="checkbox" value="Stories" checked> Stories</label>
+            <label><input type="checkbox" value="Posts" checked> Posts</label>
+            <label><input type="checkbox" value="Reels" checked> Reels</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="checks"><label><input type="checkbox" id="nocamp"> Also include content without a campaign (free monitoring lists)</label></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>3</i>When</legend>
+        <div class="row">
+          <div class="field"><label for="from">From</label><input type="date" id="from"></div>
+          <div class="field"><label for="to">To (inclusive)</label><input type="date" id="to"></div>
+          <div class="field">
+            <label for="tz">Time zone</label>
+            <select id="tz">
+              <option>Europe/Berlin</option><option>Europe/Vienna</option><option>Europe/Zurich</option>
+              <option>Europe/Paris</option><option>Europe/Amsterdam</option><option>Europe/Rome</option>
+              <option>Europe/Madrid</option><option>Europe/Stockholm</option><option>Europe/Copenhagen</option>
+              <option>Europe/London</option><option>UTC</option>
+            </select>
+          </div>
+        </div>
+        <div class="quick" id="quick">
+          <button type="button" class="btn" data-r="today">Today</button>
+          <button type="button" class="btn" data-r="yesterday">Yesterday</button>
+          <button type="button" class="btn" data-r="7">Last 7 days</button>
+          <button type="button" class="btn" data-r="30">Last 30 days</button>
+          <button type="button" class="btn" data-r="month">This month</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>4</i>How deep</legend>
+        <div class="field">
+          <span class="lab">Depth</span>
+          <div class="checks col" id="depth">
+            <label><input type="radio" name="depth" value="meta"><span>Metadata only<small>Fast and cheap. Checks captions, hashtags, link addresses and detected image text. Stories without detected text fall through.</small></span></label>
+            <label><input type="radio" name="depth" value="images" checked><span>Metadata and look at images<small>Recommended. Claude looks at every image or preview image and checks the visuals.</small></span></label>
+            <label><input type="radio" name="depth" value="video"><span>Also videos frame by frame<small>Slow. Downloads videos and checks several frames so later scenes count too.</small></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab">Match rule</span>
+          <div class="checks col" id="rule">
+            <label><input type="radio" name="rule" value="any" checked><span>At least one criterion matches</span></label>
+            <label><input type="radio" name="rule" value="all"><span>Every filled-in group must match<small>E.g. hashtag and visual together.</small></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="checks col">
+            <label><input type="checkbox" id="border" checked><span>List borderline cases separately<small>Content that only touches the topic in passing is not counted, but listed.</small></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab">Output</span>
+          <div class="checks" id="output">
+            <label><input type="radio" name="output" value="chat" checked> Number and list in the chat</label>
+            <label><input type="radio" name="output" value="excel"> Additionally as Excel</label>
+          </div>
+        </div>
+        <div class="save">
+          <input type="text" id="pname" placeholder="Name for this template" aria-label="Template name">
+          <button type="button" class="btn" id="savep">Save criteria as template</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="preview" aria-label="Order">
+      <div class="pcard">
+        <div class="phead"><span>Order</span><button type="button" class="btn primary" id="copy">Copy order</button></div>
+        <pre id="out" tabindex="0"></pre>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="flash" id="flash" role="status"></div>
+      <p class="next">Paste the copied text into a Claude chat where the Content Radar skill is active. Claude only asks about what is missing and reports the number, list and limitations at the end.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(s){return document.querySelector(s)};
+  var LAST='contentRadar.last.v2', PRE='contentRadar.presets.v1';
+  var state={hashtags:[],keywords:[],mentions:[],visuals:[],exclude:[]};
+  var ph={hashtags:'#hashtag',keywords:'keyword',mentions:'@account',visuals:'e.g. packaging of an advent calendar in the image',exclude:'term'};
+  var tagUI={};
+  var currentText='';
+
+  var BUILTIN=[
+    {name:'Black Friday / Sale',data:{topic:'Black Friday / Sale',hashtags:['blackfriday','cybermonday','sale'],keywords:['black friday','cyber monday','sale','discount','% off','deal'],mentions:[],visuals:['Sale or discount banner, percent signs, crossed-out prices'],exclude:[]}},
+    {name:'Advent calendar',data:{topic:'Advent calendar',hashtags:['adventcalendar'],keywords:['advent calendar','advent'],mentions:[],visuals:['Advent calendar box or door in the image, unboxing of an advent calendar'],exclude:[]}},
+    {name:'Giveaway',data:{topic:'Giveaway',hashtags:['giveaway','contest'],keywords:['giveaway','contest','win'],mentions:[],visuals:['Giveaway graphic with entry conditions'],exclude:[]}}
+  ];
+
+  function safeGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function safeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  function makeTags(key){
+    var box=$('#b-'+key); box.className='tags';
+    var input=document.createElement('input'); input.type='text'; input.id='k-'+key; input.placeholder=ph[key];
+    box.appendChild(input);
+    function render(){
+      box.querySelectorAll('.chip').forEach(function(c){c.remove()});
+      state[key].forEach(function(t,i){
+        var c=document.createElement('span'); c.className='chip';
+        var s=document.createElement('span'); s.textContent=(key==='hashtags'?'#':key==='mentions'?'@':'')+t;
+        var b=document.createElement('button'); b.type='button'; b.textContent='×'; b.setAttribute('aria-label','Remove '+t);
+        b.addEventListener('click',function(e){e.stopPropagation();state[key].splice(i,1);render();update()});
+        c.appendChild(s); c.appendChild(b); box.insertBefore(c,input);
+      });
+    }
+    function add(v){
+      v=v.trim(); if(key==='hashtags')v=v.replace(/^#+/,''); if(key==='mentions')v=v.replace(/^@+/,'');
+      if(!v)return;
+      if(!state[key].some(function(x){return x.toLowerCase()===v.toLowerCase()}))state[key].push(v);
+    }
+    input.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||(e.key===','&&key!=='visuals')){e.preventDefault();add(input.value);input.value='';render();update()}
+      else if(e.key==='Backspace'&&!input.value&&state[key].length){state[key].pop();render();update()}
+    });
+    input.addEventListener('input',function(){
+      if(key!=='visuals'&&/[,;]/.test(input.value)){var p=input.value.split(/[,;]/);var last=p.pop();p.forEach(add);input.value=last;render();update()}
+    });
+    input.addEventListener('blur',function(){if(input.value.trim()){add(input.value);input.value='';render();update()}});
+    box.addEventListener('click',function(){input.focus()});
+    tagUI[key]=render;
+  }
+  Object.keys(state).forEach(makeTags);
+
+  function today(tz){return new Intl.DateTimeFormat('sv-SE',{timeZone:tz}).format(new Date())}
+  function shift(d,n){var p=d.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10)}
+  function setRange(r){
+    var tz=$('#tz').value,t=today(tz),f=t,to=t;
+    if(r==='yesterday'){f=to=shift(t,-1)}
+    else if(r==='7'){f=shift(t,-6)}
+    else if(r==='30'){f=shift(t,-29)}
+    else if(r==='month'){f=t.slice(0,8)+'01'}
+    $('#from').value=f;$('#to').value=to;update();
+  }
+  $('#quick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setRange(b.dataset.r)});
+
+  function radio(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:''}
+  function setRadio(name,v){var r=document.querySelector('input[name="'+name+'"][value="'+v+'"]');if(r)r.checked=true}
+  function formats(){return Array.prototype.map.call(document.querySelectorAll('#formats input:checked'),function(i){return i.value})}
+
+  function read(){
+    return {topic:$('#topic').value.trim(),campaign:$('#campaign').value.trim(),market:$('#market').value.trim(),
+      nocamp:$('#nocamp').checked,formats:formats(),from:$('#from').value,to:$('#to').value,tz:$('#tz').value,
+      depth:radio('depth'),rule:radio('rule'),border:$('#border').checked,output:radio('output'),
+      hashtags:state.hashtags.slice(),keywords:state.keywords.slice(),mentions:state.mentions.slice(),
+      visuals:state.visuals.slice(),exclude:state.exclude.slice()};
+  }
+  function write(d,onlyCriteria){
+    if(d.topic!==undefined)$('#topic').value=d.topic;
+    Object.keys(state).forEach(function(k){state[k]=(d[k]||[]).slice();tagUI[k]()});
+    if(d.depth)setRadio('depth',d.depth); if(d.rule)setRadio('rule',d.rule); if(d.output)setRadio('output',d.output);
+    if(d.border!==undefined)$('#border').checked=d.border;
+    if(d.formats){document.querySelectorAll('#formats input').forEach(function(i){i.checked=d.formats.indexOf(i.value)>-1})}
+    if(!onlyCriteria){
+      $('#campaign').value=d.campaign||'';$('#market').value=d.market||'';$('#nocamp').checked=!!d.nocamp;
+      if(d.tz)$('#tz').value=d.tz; $('#from').value=d.from||'';$('#to').value=d.to||'';
+    }
+  }
+
+  var depthTxt={meta:'Metadata only (captions, hashtags, link addresses, detected image text)',images:'Metadata and images (preview image for videos)',video:'Metadata, images and videos frame by frame'};
+  function build(){
+    var v=read(),L=[],miss=[];
+    var crit=v.hashtags.length+v.keywords.length+v.mentions.length+v.visuals.length;
+    if(!v.topic)miss.push('topic'); if(!crit)miss.push('criterion');
+    if(!v.campaign&&!v.nocamp)miss.push('campaign'); if(!v.from||!v.to)miss.push('period'); if(!v.formats.length)miss.push('format');
+    if(v.depth==='meta'&&!v.hashtags.length&&!v.keywords.length&&!v.mentions.length)miss.push('hashtag or keyword (visuals need the image check)');
+    L.push('Content Radar order (please run with the Content Radar skill)');
+    L.push('');
+    L.push('Topic: '+(v.topic||'–'));
+    var camp=v.campaign?v.campaign:'–';
+    if(v.market)camp+=' (market/program: '+v.market+')';
+    if(v.nocamp)camp+=(v.campaign?'; ':'')+'also content without a campaign';
+    L.push('Campaign(s): '+camp);
+    L.push('Period: '+(v.from||'?')+(v.to&&v.to!==v.from?' to '+v.to:'')+' inclusive, time zone '+v.tz);
+    L.push('Formats: '+(v.formats.join(', ')||'–'));
+    L.push('Hashtags: '+(v.hashtags.length?v.hashtags.map(function(h){return '#'+h}).join(', '):'–'));
+    L.push('Keywords: '+(v.keywords.join(', ')||'–'));
+    L.push('Accounts/mentions: '+(v.mentions.length?v.mentions.map(function(h){return '@'+h}).join(', '):'–'));
+    if(v.visuals.length){L.push('Visuals:');v.visuals.forEach(function(x){L.push('  - '+x)})}else L.push('Visuals: –');
+    L.push('Exclude: '+(v.exclude.join(', ')||'–'));
+    L.push('Match rule: '+(v.rule==='all'?'Every filled-in criteria group must match':'At least one criterion matches'));
+    L.push('Borderline cases: '+(v.border?'list separately, do not count':'do not list'));
+    L.push('Depth: '+depthTxt[v.depth]);
+    L.push('Output: '+(v.output==='excel'?'Number and list in the chat, additionally Excel':'Number and list in the chat'));
+    return {text:L.join('\n'),lines:L,miss:miss};
+  }
+
+  function paint(lines){
+    var out=$('#out');out.textContent='';
+    lines.forEach(function(line,i){
+      var row=document.createElement('div');
+      var m=/^([^\s:][^:]*):(.*)$/.exec(line);
+      if(i===0){var h=document.createElement('span');h.className='h';h.textContent=line;row.appendChild(h)}
+      else if(m){var k=document.createElement('span');k.className='k';k.textContent=m[1]+':';row.appendChild(k);row.appendChild(document.createTextNode(m[2]))}
+      else row.textContent=line||' ';
+      out.appendChild(row);
+    });
+  }
+
+  function update(){
+    var b=build();
+    currentText=b.text;paint(b.lines);
+    var s=$('#status');s.textContent='';
+    if(!b.miss.length){var p=document.createElement('span');p.className='pill ok';p.textContent='Order complete';s.appendChild(p)}
+    else b.miss.forEach(function(m){var p=document.createElement('span');p.className='pill miss';p.textContent='Missing: '+m;s.appendChild(p)});
+    safeSet(LAST,read());
+  }
+
+  function flash(t){var f=$('#flash');f.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(function(){f.textContent=''},4000)}
+  $('#copy').addEventListener('click',function(){
+    function fallback(){var r=document.createRange();r.selectNodeContents($('#out'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);flash('Text is selected. Copy with Ctrl/Cmd + C.')}
+    try{navigator.clipboard.writeText(currentText).then(function(){flash('Copied. Now paste it into the Claude chat.')},fallback)}catch(e){fallback()}
+  });
+
+  function fillPresets(){
+    var sel=$('#preset');sel.textContent='';
+    var o=document.createElement('option');o.value='';o.textContent='Choose template …';sel.appendChild(o);
+    var g1=document.createElement('optgroup');g1.label='Built-in';
+    BUILTIN.forEach(function(p,i){var x=document.createElement('option');x.value='b'+i;x.textContent=p.name;g1.appendChild(x)});
+    sel.appendChild(g1);
+    var mine=safeGet(PRE)||[];
+    if(mine.length){var g2=document.createElement('optgroup');g2.label='Saved';mine.forEach(function(p,i){var x=document.createElement('option');x.value='m'+i;x.textContent=p.name;g2.appendChild(x)});sel.appendChild(g2)}
+  }
+  $('#preset').addEventListener('change',function(){
+    var v=this.value;if(!v)return;
+    var list=v[0]==='b'?BUILTIN:(safeGet(PRE)||[]);var p=list[+v.slice(1)];
+    if(p){write(p.data,true);update();flash('Template loaded. Campaign and period stay as they are.')}
+    this.value='';
+  });
+  $('#savep').addEventListener('click',function(){
+    var n=$('#pname').value.trim();if(!n){flash('Give the template a name first.');return}
+    var v=read(),mine=safeGet(PRE)||[];
+    var d={topic:v.topic,hashtags:v.hashtags,keywords:v.keywords,mentions:v.mentions,visuals:v.visuals,exclude:v.exclude,depth:v.depth,rule:v.rule,border:v.border,output:v.output,formats:v.formats};
+    mine=mine.filter(function(p){return p.name!==n});mine.push({name:n,data:d});
+    safeSet(PRE,mine);fillPresets();$('#pname').value='';flash('Template "'+n+'" saved (only in this browser).');
+  });
+
+  document.addEventListener('input',function(e){if(e.target.closest('#f')&&!e.target.closest('.tags'))update()});
+  document.addEventListener('change',function(e){if(e.target.closest('#f'))update()});
+
+  fillPresets();
+  var last=safeGet(LAST);
+  if(last){write(last,false)}
+  else{write(BUILTIN[0].data,true);setRange('yesterday')}
+  update();
+})();
+</script>
+</body>
+</html>
