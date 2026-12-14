@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "linkster-skills",
+  "version": "0.3.1",
+  "description": "Ready-made workflows for Linkster: check postings and cooperation status, review which cooperations pay off, look up affiliates, watch competitors and keep your creator CRM up to date. Needs a connection to Linkster in your AI app.",
+  "author": {
+    "name": "Linkster GmbH",
+    "email": "support@linkster.co",
+    "url": "https://linkster.co"
+  },
+  "homepage": "https://linkster.co",
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Linkster Skills",
+        "shortDescription": "Ready-made Linkster workflows",
+        "longDescription": "Ready-made workflows for Linkster: check postings and cooperation status, review which cooperations pay off, look up affiliates, watch competitors and keep your creator CRM up to date.\n\nThe skills work with your Linkster account, so connect Linkster to your AI app first (https://serv.linkster.co/mcp/rpc).",
+        "developerName": "Linkster GmbH",
+        "category": "influencer marketing",
+        "websiteURL": "https://linkster.co",
+        "brandColor": "#19B576",
+        "brandColorDark": "#21D98E",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

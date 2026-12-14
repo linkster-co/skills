@@ -13,7 +13,7 @@ The skills read and change your data in Linkster, so your AI app needs to be con
 
 ## Download
 
-Open the [Releases](../../releases) page and download `linkster-skills-v<version>.zip`. It holds every skill in a `skills/` folder, one subfolder per skill.
+Open the [Releases](../../releases) page and download `linkster-skills-v<version>.zip`. It holds every skill in a `skills/` folder, one subfolder per skill, and can be uploaded to Claude or ChatGPT as a custom plugin.
 
 ## License
 

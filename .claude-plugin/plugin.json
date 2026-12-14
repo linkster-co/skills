@@ -1,0 +1,13 @@
+{
+  "name": "linkster-skills",
+  "displayName": "Linkster Skills",
+  "version": "0.3.1",
+  "description": "Ready-made workflows for Linkster: check postings and cooperation status, review which cooperations pay off, look up affiliates, watch competitors and keep your creator CRM up to date. Needs a connection to Linkster in your AI app.",
+  "author": {
+    "name": "Linkster GmbH",
+    "email": "support@linkster.co",
+    "url": "https://linkster.co"
+  },
+  "homepage": "https://linkster.co",
+  "license": "Apache-2.0"
+}
