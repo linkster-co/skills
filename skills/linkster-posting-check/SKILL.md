@@ -1,6 +1,7 @@
 ---
 name: linkster-posting-check
 description: Posting check for Linkster Suite customers - checks whether something was posted on Instagram for every cooperation whose posting date has passed, and on request sends the creators a reminder. Use for "posting check", "which postings are missing", "who has not posted yet".
+summary: Shows which agreed postings have not appeared on Instagram yet and, after your OK, sends the creators a reminder.
 ---
 
 # Posting check

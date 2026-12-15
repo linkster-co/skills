@@ -1,6 +1,7 @@
 ---
 name: linkster-cooperation-review
 description: Monthly review for Linkster Suite customers - rates per creator whether a paid cooperation paid off (ROAS) and recommends renew, renegotiate (with a price proposal) or end. Use for "renew or end", "which cooperations pay off", "monthly review", "price recommendation for a creator".
+summary: Shows which paid cooperations paid off last month and recommends per creator: renew, renegotiate or end.
 ---
 
 # Monthly review: renew or end

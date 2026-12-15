@@ -1,6 +1,7 @@
 ---
 name: linkster-cooperation-status-check
 description: Weekly overview for Linkster Suite customers - shows per campaign which briefings must go out, which content is waiting for approval and where insights can be requested, based on the labels of the cooperations. Use for "cooperation status check", "what is due this week", "which briefings must go out".
+summary: Lists per campaign which briefings are due, which content is waiting for approval and where you can request insights.
 ---
 
 # Cooperation status check

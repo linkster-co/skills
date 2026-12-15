@@ -1,6 +1,7 @@
 ---
 name: linkster-inactive-affiliates
 description: Finds inactive affiliates of a Linkster customer (no posting and no sale in the chosen period) and, after approval, sends them an activation email. Use for "inactive affiliates", "who has gone quiet in the affiliate program", "activate affiliates".
+summary: Finds affiliates who have not posted or sold anything and, after your OK, sends them an activation email.
 ---
 
 # Activate inactive affiliates

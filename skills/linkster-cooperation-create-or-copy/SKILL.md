@@ -1,6 +1,7 @@
 ---
 name: linkster-cooperation-create-or-copy
 description: Copies selected creators and their cooperations from one Linkster campaign into another (e.g. some of last month's creators into this month's campaign, same conditions, labels reset to open), or adds creators from a pipeline status, a selection, a list or usernames to a campaign as new cooperations. Use for "copy the June campaign to July", "same creators again next month", "add these influencers to campaign X", "Kampagne kopieren", "Influencer in Kampagne anlegen". Uses only the Linkster MCP.
+summary: Copies creators and their cooperations from one campaign to another, or adds new creators to a campaign.
 ---
 
 # Linkster: Create or copy cooperations

@@ -1,6 +1,7 @@
 ---
 name: linkster-content-radar
 description: Counts in Linkster how many stories, posts and reels of a campaign pick up a topic in a period (hashtags, keywords, mentions, image content) and reports the number of pieces of content and of creators. Use for a "Content Radar order" from the input form or for questions like "how many creators posted about Black Friday, a sale or the advent calendar yesterday?".
+summary: Counts how many stories, posts and reels in a campaign picked up a topic, and how many creators posted them.
 ---
 
 # Content Radar
