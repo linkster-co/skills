@@ -15,7 +15,7 @@ Clicks and ROAS are deliberately not used: Linkster only has a current snapshot 
 
 ## Credits (applies to every run)
 
-The skill spends the customer's **Discovery credits** (separate balance, `get_account` → `discovery-credit-balance-lcu`). Each creator costs **3 Discovery calls, about 5 credits**.
+The skill spends the customer's **Discovery credits** (separate balance, `get_account` → `discovery-credit-balance-lcu`). Each creator costs **3 Discovery calls at 5 credits each, so 15 credits**.
 
 - **No Discovery call before the cost check (Step 3) is done and the user said yes.**
 - **Never shorten the list silently.**
@@ -46,9 +46,9 @@ All filters are optional. If the user wants no filter, that is fine; point out o
 
 Call `get_account` and show in two lines:
 - **Candidates after the pre-filter:** N creators
-- **Estimated cost:** N × 5 ≈ X Discovery credits (of balance Y, = Z %)
+- **Estimated cost:** N × 15 = X Discovery credits (of balance Y, = Z %)
 
-Ask "Start with N creators for about X credits?" and continue only after a yes. If the user wants it cheaper, or the estimate is higher than the balance, show how the candidates split by size and by country (counts from `list_influencers` `meta.pagination.count` with the extra filter, general credits only) and suggest a narrower cut, e.g. "only micro in DE: 64 creators ≈ 320 credits". These counts come before the cooperation filter and the Instagram check, so say "up to".
+Ask "Start with N creators for about X credits?" and continue only after a yes. If the user wants it cheaper, or the estimate is higher than the balance, show how the candidates split by size and by country (counts from `list_influencers` `meta.pagination.count` with the extra filter, general credits only) and suggest a narrower cut, e.g. "only micro in DE: 64 creators = 960 credits". These counts come before the cooperation filter and the Instagram check, so say "up to".
 
 ## Step 4: Collect the signals (Discovery credits)
 

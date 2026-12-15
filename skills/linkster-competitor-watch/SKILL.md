@@ -14,9 +14,9 @@ A mention is a signal, not proof of a paid partnership: creators also tag brands
 
 ## Credits (applies to every run)
 
-The skill spends the customer's **Discovery credits** (separate balance, `get_account` → `discovery-credit-balance-lcu`), about 5 credits per Discovery call.
+The skill spends the customer's **Discovery credits** (separate balance, `get_account` → `discovery-credit-balance-lcu`), 1 credit per creator looked up by exact handle, 20 credits per page of a brand list.
 
-- **No Discovery call before the cost check (Step 4) is done and the user said yes.** Exception: one `discovery_search_brands` call per competitor in Step 1.
+- **No Discovery call before the cost check (Step 4) is done and the user said yes.** Two exceptions: one `discovery_search_brands` call per competitor in Step 1, and the first list page of way B in Step 4, which has its own question.
 - If the estimate is higher than the remaining balance, say so and suggest fewer competitors or a narrower filter.
 - During the run, check `get_account` after every 25 Discovery calls. If the spend is more than 50 % above the estimate, stop, show the results so far and ask before continuing.
 
@@ -43,10 +43,10 @@ All filters are optional. If the user wants no filter, that is fine; point out o
 
 Per competitor there are two ways to find mentions. Pick the cheaper one per competitor:
 
-- **A, per creator:** `discovery_brand_occurences_by_instagram_profile` with `brand_slug`, `username` = the creator's handle, `from` = 12 months ago, `include_timeline: true`. One call per creator; returns that creator's weekly timeline for the brand (or nothing). Cost: N calls × about 5 credits.
-- **B, per brand list:** the same tool without `username`, with `location` = the countries of the candidates (all of them, also if no country filter was set) and `size` from the pre-filter, `include_timeline: false`, all pages; then match the handles against the CRM list and run A only for the matches. Read the page count from the first page (`meta.pagination.pages`). List pages are priced per creator in the result (about 20 credits per page). Cost: pages × 20 + matches × 5.
+- **A, per creator:** `discovery_brand_occurences_by_instagram_profile` with `brand_slug`, `username` = the creator's exact handle (no `LIKE(...)`, that costs 20 credits), `from` = 12 months ago, `include_timeline: true`. One call per creator; returns that creator's weekly timeline for the brand (or nothing). Cost: N calls × 1 credit, also without a result.
+- **B, per brand list:** the same tool without `username`, with `location` = the countries of the candidates (all of them, also if no country filter was set) and `size` from the pre-filter, `include_timeline: false`, all pages; then match the handles against the CRM list and run A only for the matches. Ask before opening the first page (20 credits) and read the page count from it (`meta.pagination.pages`). Only 5 pages (100 creators) can be read: with more than 5 pages take A for this competitor. Every list page costs 20 credits, including this first one. Cost: pages × 20 + matches × 1. The matches are only known after the last page, so estimate with the maximum: 20 per page.
 
-Rule of thumb: B only pays off for small competitors with few pages and a large candidate list; for well-known brands A is usually cheaper.
+Rule of thumb: A is usually cheaper. With fewer than about 20 candidates always take A, without opening a list page. B only pays off if pages × 20 + matches is smaller than N.
 
 For the **stopped** alert only creators who are **not working with us** count, so A runs only for them.
 

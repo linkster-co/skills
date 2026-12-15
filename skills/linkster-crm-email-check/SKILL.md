@@ -21,7 +21,7 @@ description: Finds influencers in the Linkster CRM whose email is missing, looks
 
 - The Linkster MCP is connected.
 - For the email search the modules `discovery` and `agentic_mcp_discovery` must be active. If they are missing, only build the list of gaps and tell the user that Linkster can enable the email search via Discovery.
-- Every call costs credits: general credits for CRM calls, Discovery credits for the email search.
+- Every call costs credits: general credits for CRM calls, Discovery credits for the email search. The email search costs up to 3 Discovery credits per profile: 1 to look up the handle (also without a match) and 2 for the email (only if there is one).
 
 ## Steps
 
@@ -31,7 +31,10 @@ description: Finds influencers in the Linkster CRM whose email is missing, looks
    - **A** – no contact person
    - **B** – contact person without email
    - **C** – email present but invalid
-4. **Search the email (A and B only):** For every profile with an Instagram handle call `discovery_search_instagram_profiles` with `username` = handle. Take `emails`, `prioritized-email` and `full-name`.
+4. **Search the email (A and B only):** Count the profiles with an Instagram handle, name the maximum cost (count × 3 Discovery credits) next to the Discovery balance and continue only after a "yes". If the balance is too low, say for how many profiles it is enough and let the user choose which ones. Then per profile:
+   - Call `discovery_search_instagram_profiles` with `username` = the exact handle (no `LIKE(...)`, that costs 20 credits). Take `id`, `full-name` and `has-email`.
+   - If `has-email` is true, call `discovery_get_profile_email` with `instagram_profile_id` = that `id`. Take `emails` and `prioritized-email`.
+   - If `has-email` is false or there is no match, the profile goes on the "fix by hand" list.
 5. **Show the preview:** One table with handle, case, email found, proposed name and planned action. Below it two separate lists:
    - **Fix by hand:** no email found, no Instagram, not in the catalog, case C
    - **Notes:** see the rules below
