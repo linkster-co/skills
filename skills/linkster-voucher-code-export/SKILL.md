@@ -1,7 +1,6 @@
 ---
 name: linkster-voucher-code-export
 description: Export the active Linkster voucher codes as an Excel file for upload to Shopify or another shop system, with validity, creator username, name, email and channel, and flag problems such as expired codes, missing links or duplicate codes.
-summary: Exports your active voucher codes as an Excel file for Shopify or another shop, and points out codes that need fixing.
 ---
 
 # Linkster: Export voucher codes for the shop system

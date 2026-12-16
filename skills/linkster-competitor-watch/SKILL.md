@@ -1,7 +1,6 @@
 ---
 name: linkster-competitor-watch
 description: Watches the customer's Linkster CRM (rolodex) for competitor activity - flags creators who start mentioning a competitor, and creators the brand is not working with who stopped mentioning a competitor they promoted regularly (exclusivity may have ended). Outputs email addresses and, after confirmation, puts the creators into a selection and updates their pipeline status. Use for "competitor alert", "who works with our competitors", "which creators are free again", "Konkurrenz-Check". Uses only the Linkster MCP.
-summary: Shows which creators in your CRM have started mentioning a competitor, and which have stopped and may be free again.
 ---
 
 # Linkster: Competitor watch

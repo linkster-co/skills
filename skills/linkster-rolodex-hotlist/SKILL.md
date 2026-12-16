@@ -1,7 +1,6 @@
 ---
 name: linkster-rolodex-hotlist
 description: Builds a hotlist of creators from the customer's Linkster CRM (rolodex) who have developed well over the last months - follower growth, rising engagement, more recurring brand partnerships - optionally only creators the brand has not worked with recently. Outputs email addresses and, on request, puts the creators into a selection and updates their pipeline status. Use for "hotlist", "who in our rolodex is growing", "which creators should we reactivate", "rising creators in our CRM". Uses only the Linkster MCP.
-summary: Finds creators in your CRM who are on the rise: more followers, higher engagement and more recurring brand partnerships.
 ---
 
 # Linkster: Rolodex hotlist

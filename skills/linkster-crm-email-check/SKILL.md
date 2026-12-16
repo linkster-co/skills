@@ -1,7 +1,6 @@
 ---
 name: linkster-crm-email-check
 description: Finds influencers in the Linkster CRM whose email is missing, looks the email up via Linkster Discovery and, after approval, enters it as the contact person. Use for "which influencers have no email?", "clean up the CRM", "add missing contacts", "fill in missing emails".
-summary: Finds creators in your CRM without an email address, looks the email up and adds it after your OK.
 ---
 
 # Find and add missing creator emails

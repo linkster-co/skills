@@ -1,7 +1,6 @@
 ---
 name: linkster-affiliate-segment-update
 description: Classify all active Linkster affiliates (Top 10% Earner, Inactive) and write the result with the update month into the custom attribute Affiliate Segment, so the segment can be filtered in a promotion and emailed with the bulk wizard.
-summary: Tags your affiliates as Top 10% Earner or Inactive each month, so you can filter and email each segment in Linkster.
 ---
 
 # Linkster: Update the affiliate segment field

@@ -1,7 +1,6 @@
 ---
 name: linkster-insights-views-entry
 description: Open the insight screenshots creators uploaded to their Linkster cooperations, read the views of the story or post, enter them as the cooperation's view count and mark the views step as done.
-summary: Reads the views from the insight screenshots your creators uploaded and enters them in their cooperations.
 ---
 
 # Linkster: Enter views from insight screenshots

@@ -1,7 +1,6 @@
 ---
 name: linkster-affiliate-lookup
 description: Lookup in the Linkster affiliate program - shows which program and promotion a creator is in (with codes and links), or who is in a given promotion. Use for "where is X", "which promotion is X in", "which code does X have", "who is in promotion Y".
-summary: Shows which program and promotion a creator is in, with their codes and links, or who is in a promotion.
 ---
 
 # Affiliate lookup: who is where?

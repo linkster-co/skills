@@ -1,7 +1,6 @@
 ---
 name: linkster-watchlist-outreach
 description: Moves the creators of a Linkster watchlist (Discovery) into the CRM in one go and, after approval, sends them an outreach email using a Linkster template. Use for "watchlist to CRM", "email my watchlist", "from watchlist to rolodex and outreach", "take over creators from a list and contact them".
-summary: Moves the creators of a Discovery watchlist into your CRM and, after your OK, sends them your outreach email.
 ---
 
 # From the watchlist into the CRM and straight to outreach
